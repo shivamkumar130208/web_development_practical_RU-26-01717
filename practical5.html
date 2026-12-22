@@ -1,0 +1,66 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Aarav Sharma</title>
+  <link rel="stylesheet" href="practical5.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">Aarav.dev</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section id="about" class="hero">
+      <img src="images/avatar.png" alt="Aarav Sharma avatar" class="avatar">
+      <div>
+        <h1>Hi, I'm Aarav Sharma</h1>
+        <p>Aspiring full-stack web developer focused on clean interfaces and accessible code.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <ul class="chips">
+        <li>HTML5</li>
+        <li>CSS3 (Grid / Flexbox)</li>
+        <li>JavaScript (ES6+)</li>
+        <li>Git &amp; GitHub</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Student Marks Calculator</h3>
+          <p>DOM-based grading tool with input validation and instant percentage calculation.</p>
+        </article>
+        <article class="card">
+          <h3>Product Showcase</h3>
+          <p>Responsive e-commerce card grid with hover transitions and sale badges.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <form id="contactForm">
+        <input type="text" id="senderName" placeholder="Your name" required>
+        <input type="email" id="senderEmail" placeholder="Your email" required>
+        <textarea id="senderMsg" placeholder="Message" rows="4" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="formStatus" role="status"></p>
+    </section>
+  </main>
+
+  <script src="practical5.js"></script>
+</body>
+</html>

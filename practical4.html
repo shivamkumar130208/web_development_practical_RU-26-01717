@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marks Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+    .field { margin-bottom: 0.85rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+    input { width: 100%; padding: 0.55rem; box-sizing: border-box; }
+    button { padding: 0.65rem 1.2rem; font-weight: 600; cursor: pointer; }
+    #error { color: #b91c1c; margin-top: 0.75rem; font-weight: 600; }
+    #result { margin-top: 1rem; padding: 1rem; background: #f1f5f9; border-radius: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <h1>Student Marks Calculator</h1>
+  <form id="marksForm" novalidate>
+    <div class="field">
+      <label for="studentName">Student Name</label>
+      <input type="text" id="studentName" placeholder="e.g., Priya Verma" required>
+    </div>
+    <div class="field">
+      <label for="sub1">Subject 1 Marks (0 - 100)</label>
+      <input type="number" id="sub1" min="0" max="100" step="any" required>
+    </div>
+    <div class="field">
+      <label for="sub2">Subject 2 Marks (0 - 100)</label>
+      <input type="number" id="sub2" min="0" max="100" step="any" required>
+    </div>
+    <div class="field">
+      <label for="sub3">Subject 3 Marks (0 - 100)</label>
+      <input type="number" id="sub3" min="0" max="100" step="any" required>
+    </div>
+    <div class="field">
+      <label for="sub4">Subject 4 Marks (0 - 100)</label>
+      <input type="number" id="sub4" min="0" max="100" step="any" required>
+    </div>
+    <div class="field">
+      <label for="sub5">Subject 5 Marks (0 - 100)</label>
+      <input type="number" id="sub5" min="0" max="100" step="any" required>
+    </div>
+    <button type="submit" id="calculateBtn">Calculate</button>
+  </form>
+
+  <p id="error" role="alert"></p>
+  <div id="result" aria-live="polite"></div>
+
+  <script>
+    const form = document.getElementById("marksForm");
+    const errorEl = document.getElementById("error");
+    const resultEl = document.getElementById("result");
+
+    function getGrade(percentage) {
+      if (percentage >= 90) return "A+";
+      if (percentage >= 80) return "A";
+      if (percentage >= 70) return "B";
+      if (percentage >= 60) return "C";
+      if (percentage >= 50) return "D";
+      return "F";
+    }
+
+    function calculateMarks(marks) {
+      const total = marks.reduce((sum, value) => sum + value, 0);
+      const percentage = total / marks.length;
+      return { total, percentage, grade: getGrade(percentage) };
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      errorEl.textContent = "";
+      resultEl.style.display = "none";
+
+      const name = document.getElementById("studentName").value.trim();
+      const inputIds = ["sub1", "sub2", "sub3", "sub4", "sub5"];
+      const marks = [];
+
+      if (!name) {
+        errorEl.textContent = "Please enter the student's name.";
+        return;
+      }
+
+      for (const id of inputIds) {
+        const raw = document.getElementById(id).value.trim();
+        const value = Number(raw);
+        if (raw === "" || Number.isNaN(value) || value < 0 || value > 100) {
+          errorEl.textContent = "All subject marks must be numbers between 0 and 100.";
+          return;
+        }
+        marks.push(value);
+      }
+
+      const { total, percentage, grade } = calculateMarks(marks);
+
+      resultEl.innerHTML = `
+        <h2>Result Summary</h2>
+        <p><strong>Student Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Total Marks:</strong> ${total} / ${marks.length * 100}</p>
+        <p><strong>Percentage:</strong> ${percentage.toFixed(2)}%</p>
+        <p><strong>Grade:</strong> ${grade}</p>
+      `;
+      resultEl.style.display = "block";
+    });
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
